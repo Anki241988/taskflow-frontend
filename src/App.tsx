@@ -1,7 +1,8 @@
 import { useState,useEffect } from "react";
 import axios from "axios";
+import TaskForm from "./components/TaskForm";
 
- interface Category{
+ export interface Category{
 
     id:number;
     name:string;
@@ -24,6 +25,7 @@ function App() {
 
   const[categories,setCategories]=useState<Category[]>([]);
   const[tasks,setTasks]=useState<Task[]>([]);
+
 
  const fetchCategories=async()=>{
 try {
@@ -84,6 +86,9 @@ fetchTasks();
       </div>
       );
      })}
+
+
+     <TaskForm categories={categories}/>
     </>
   )
 }
