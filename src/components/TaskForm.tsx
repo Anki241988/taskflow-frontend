@@ -33,12 +33,19 @@ async function handleSubmit(event: SyntheticEvent<HTMLFormElement>){
 const response=await axios.post(`${import.meta.env.VITE_API_URL}/api/tasks`,newTask)
 
       console.log(response.data);  
+
+       setTitle("");
+    setDescription("");
+    setCategoryId(0);
+
+    
     } 
     
     catch (error) {
         console.error(error);
     }
     
+
 
 
 }

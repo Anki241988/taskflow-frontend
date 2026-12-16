@@ -1,6 +1,7 @@
 import { useState,useEffect } from "react";
 import axios from "axios";
 import TaskForm from "./components/TaskForm";
+import CategoryForm from "./components/categoryForm";
 
  export interface Category{
 
@@ -25,6 +26,10 @@ function App() {
 
   const[categories,setCategories]=useState<Category[]>([]);
   const[tasks,setTasks]=useState<Task[]>([]);
+  const[editingTaskId,setEditingTaskId]=useState<number>(0);
+  const[editTitle,setEditTitle]=useState<string>("");
+  const[editDescription,setEditDescription]=useState<string>("");
+
 
 
  const fetchCategories=async()=>{
@@ -61,6 +66,54 @@ fetchTasks();
 
   },[]);
 
+ async function updateTaskStatus(id:number,completed:boolean){
+
+  try {
+    const response= await axios.patch(`${import.meta.env.VITE_API_URL}/api/task/${id}`,{completed:completed})
+console.log(response.data)
+
+await fetchTasks();
+  }
+
+    
+  catch (error) {
+    console.error(error);
+  }
+
+ }
+
+ function startEditing(editTask:Task){
+
+  setEditingTaskId(editTask.id);
+  setEditTitle(editTask.title);
+  setEditDescription(editTask.description ?? "");
+ 
+
+ }
+
+ async function saveTask(id:number){
+    try {
+    const response= await axios.patch(`${import.meta.env.VITE_API_URL}/api/task/${id}`,
+
+      {
+
+      title: editTitle,
+      description: editDescription
+      }
+    );
+console.log(response.data)
+
+await fetchTasks();
+
+setEditingTaskId(0);
+  }
+
+    
+  catch (error) {
+    console.error(error);
+  }
+
+ }
 
   return (
     <>
@@ -80,17 +133,46 @@ fetchTasks();
       return(
       <div key={task.id}>
         <p>{task.id}</p>
-      <p >{task.title}</p>
-        <p>{task.description}</p>
-      <p >{task.completed}</p>
-      </div>
+   
+      {editingTaskId===task.id ? (
+        <input type="text" value={editTitle}
+        onChange={(event)=> setEditTitle(event.target.value)}/>):
+        (   <p >{task.title}</p>)}
+
+        
+        {editingTaskId===task.id ? (
+          
+        <textarea value={editDescription}
+        onChange={(event)=> setEditDescription(event.target.value)}/>):
+        (  <p>{task.description}</p>) }
+        
+        
+        
+      
+      <input type="checkbox" checked={task.completed} onChange={(event)=> updateTaskStatus(task.id,event.target.checked)} />
+
+      {editingTaskId === task.id ?(
+        
+        <>
+        <button type="button" onClick={()=>saveTask(task.id)}>Save</button>
+        <button type="button" onClick={()=>setEditingTaskId(0)}>Cancel</button>
+        </>
+      ):(
+        <button type="button" onClick={()=> startEditing(task)}>Edit</button>
+      
+      )
+     }
+</div>
       );
-     })}
+    })}
 
+     <TaskForm categories={categories}  />
+    <CategoryForm />
 
-     <TaskForm categories={categories}/>
+    
     </>
   )
 }
+
 
 export default App;
