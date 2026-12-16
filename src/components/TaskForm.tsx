@@ -50,16 +50,16 @@ const response=await axios.post(`${import.meta.env.VITE_API_URL}/api/tasks`,newT
 
 }
 return(
-<form onSubmit={handleSubmit}>
+<form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm mb-6 flex flex-col gap-3">
 
-<h1>Create Task</h1>
-<label>Title</label>
-<input id="title" type="text" value={title} onChange={(event)=> setTitle(event.target.value)}></input>
+<h1 className="text-xl font-semibold text-slate-800 mb-2">Create Task</h1>
+<label className="text-sm font-medium text-slate-700">Title</label>
+<input id="title" type="text" value={title} onChange={(event)=> setTitle(event.target.value)}  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></input>
 
-<label>Description</label>
-<textarea id="description" value={description} onChange={(event)=> setDescription(event.target.value)}/>
-<label>Category</label>
-<select id="category" value={categoryId} onChange={(event)=> setCategoryId(Number(event.target.value))}>
+<label className="text-sm font-medium text-slate-700">Description</label>
+<textarea id="description" value={description} onChange={(event)=> setDescription(event.target.value)}  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+<label className="text-sm font-medium text-slate-700">Category</label>
+<select id="category" value={categoryId} onChange={(event)=> setCategoryId(Number(event.target.value))}  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
 <option value={0}>Select Category</option>
 {
     categories.map((item)=>{
@@ -74,7 +74,7 @@ return(
 }    
 </select>
 
-<button type="submit" >Add Task</button>
+<button type="submit" className="bg-indigo-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-indigo-700 cursor-pointer transition-colors mt-2">Add Task</button>
 </form>
 );
 }
