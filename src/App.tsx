@@ -115,6 +115,26 @@ setEditingTaskId(0);
 
  }
 
+
+ async function deleteTask(id: number) {
+
+    try {
+    const response= await axios.delete(`${import.meta.env.VITE_API_URL}/api/task/${id}` );
+console.log(response.data)
+
+await fetchTasks();
+
+
+  }
+
+    
+  catch (error) {
+    console.error(error);
+  }
+
+}
+
+
   return (
     <>
      <h1>TaskFlow</h1>
@@ -162,6 +182,8 @@ setEditingTaskId(0);
       
       )
      }
+
+      <button type="button" onClick={()=> deleteTask(task.id)}>Delete</button>
 </div>
       );
     })}
