@@ -1,7 +1,7 @@
 import { useState,useEffect } from "react";
 import axios from "axios";
 import TaskForm from "./components/TaskForm";
-import CategoryForm from "./components/categoryForm";
+import CategoryForm from "./components/CategoryForm";
 
  export interface Category{
 
@@ -137,18 +137,38 @@ await fetchTasks();
 
   return (
     
-      <div className="min-h-screen bg-slate-100 p-6 text-slate-800">
+      <div className="min-h-screen bg-slate-100 p-4 md:p-6 text-slate-800">
+          <div className="max-w-6xl mx-auto">
      <h1 className="text-3xl font-bold text-indigo-700 mb-2">TaskFlow</h1>
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div>
 
+           
+            <TaskForm categories={categories} />
+                 <div className="bg-white p-6 rounded-xl shadow-sm mb-6">
+              <h2 className="text-xl font-semibold text-slate-800 mb-4">
+                Categories
+              </h2>
+              <div className="flex flex-wrap gap-2">
      {categories.map((category)=>{
       return(
-      <div key={category.id}>
-        <p>{category.id}</p>
-      <p >{category.name}</p>
-      </div>
+      <span key={category.id}  className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
+      {category.name}
+      </span>
       );
      })}
+</div>
+</div>
 
+       <CategoryForm />
+
+          </div>
+
+         
+          <div>
+            <h2 className="text-xl font-semibold text-slate-800 mb-4">
+              My Tasks
+            </h2>
 
         {tasks.map((task)=>{
       return(
@@ -157,7 +177,7 @@ await fetchTasks();
    
       {editingTaskId===task.id ? (
         <input type="text" value={editTitle}
-        onChange={(event)=> setEditTitle(event.target.value)}/>):
+        onChange={(event)=> setEditTitle(event.target.value)}  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>):
         (   <p  className={`text-lg font-semibold ${
     task.completed
       ? "line-through text-slate-400"
@@ -168,7 +188,7 @@ await fetchTasks();
         {editingTaskId===task.id ? (
           
         <textarea value={editDescription}
-        onChange={(event)=> setEditDescription(event.target.value)}/>):
+        onChange={(event)=> setEditDescription(event.target.value)}  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>):
         (  <p className="text-sm text-slate-600">{task.description}</p>) }
         
         
@@ -176,11 +196,12 @@ await fetchTasks();
       
       <input type="checkbox" checked={task.completed} onChange={(event)=> updateTaskStatus(task.id,event.target.checked)}  className="w-5 h-5 accent-indigo-600 cursor-pointer" />
 
+                  <div className="flex flex-wrap gap-2 mt-2">
       {editingTaskId === task.id ?(
         
         <>
-        <button type="button" onClick={()=>saveTask(task.id)}>Save</button>
-        <button type="button" onClick={()=>setEditingTaskId(0)}>Cancel</button>
+        <button type="button" onClick={()=>saveTask(task.id)}  className="bg-green-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-700 cursor-pointer transition-colors">Save</button>
+        <button type="button" onClick={()=>setEditingTaskId(0)} className="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-medium hover:bg-slate-300 cursor-pointer transition-colors">Cancel</button>
         </>
       ):(
         <button type="button" onClick={()=> startEditing(task)}   className="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg font-medium hover:bg-indigo-200 cursor-pointer transition-colors">Edit</button>
@@ -190,16 +211,19 @@ await fetchTasks();
 
       <button type="button" onClick={()=> deleteTask(task.id)}  className="bg-red-100 text-red-700 px-4 py-2 rounded-lg font-medium hover:bg-red-200 cursor-pointer transition-colors">Delete</button>
 </div>
+</div>
       );
     })}
 
-     <TaskForm categories={categories}  />
-    <CategoryForm />
+        </div>
 
-    
+        </div>
+      </div>
     </div>
-  )
+  );
 }
 
-
 export default App;
+
+
+
